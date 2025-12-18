@@ -1,0 +1,37 @@
+managed_components:
+  agents:
+    - spec-verifier
+    - implementation-verifier
+    - frontend-specialist
+    - backend-architect
+    - test-engineer
+    - code-reviewer-pro
+    - debugger
+    - architect-review
+    - performance-engineer
+  skills:
+    - code-quality-practices
+    - code-documentation-standards
+    - clean-architecture
+    - react-js-development
+    - ui-ux-principles
+    - express-rest-api
+    - api-design-rest-graphql
+    - jest-unit-tests
+    - tdd-red-green-refactor
+    - vitest-unit-testing
+    - playwright-e2e
+    - integration-testing
+  commands:
+    - bundle-analyze
+profiles:
+  - web
+specializations:
+  web: []
+output_style: tdd-autonomous
+output_styles_installed:
+  - autonomous
+  - tdd-autonomous
+  - rapid-prototype
+installed_at: '2025-12-17T10:19:24.988Z'
+version: 2.0.0

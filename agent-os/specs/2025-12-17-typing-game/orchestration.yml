@@ -1,0 +1,107 @@
+metadata:
+  spec_name: 2025-12-17-typing-game
+  devlog_database: agent-os/agent-dev-log/devlog.db
+  orchestrator: develop
+  execution_mode: autonomous_tdd
+  created: 2025-12-18
+
+execution_strategy:
+  mode: parallel
+  max_concurrent: 10
+  verification_loops: max_3_iterations
+
+batches:
+  - batch_id: 0
+    name: "Foundation & Testing Infrastructure"
+    task_groups: [1]
+    dependencies: []
+    parallelism: 1
+
+  - batch_id: 1
+    name: "Core Game Logic (TDD RED→GREEN)"
+    task_groups: [2]
+    dependencies: [0]
+    parallelism: 1
+
+  - batch_id: 2
+    name: "UI Components (Parallel)"
+    task_groups: [3, 4, 5, 6]
+    dependencies: [0, 1]
+    parallelism: 4
+    note: "Kids Mode, Word Rain, Sound, Theme can run in parallel"
+
+  - batch_id: 3
+    name: "App Shell Integration"
+    task_groups: [7]
+    dependencies: [2]
+    parallelism: 1
+
+  - batch_id: 4
+    name: "E2E Testing"
+    task_groups: [8]
+    dependencies: [3]
+    parallelism: 1
+
+  - batch_id: 5
+    name: "Polish & Deploy"
+    task_groups: [9]
+    dependencies: [4]
+    parallelism: 1
+
+task_group_assignments:
+  1:
+    agent: frontend-specialist
+    skills: ["React.js Development", "Vitest Unit Testing", "Playwright E2E"]
+    context: "Set up Vite + React + TypeScript + testing infrastructure"
+
+  2:
+    agent: test-automator
+    skills: ["Vitest Unit Testing", "TDD Red Green Refactor", "React.js Development"]
+    context: "Write tests FIRST, then implement reducers and utilities"
+
+  3:
+    agent: frontend-specialist
+    skills: ["React.js Development", "Vitest Unit Testing", "Jest Unit Tests"]
+    context: "Kids Mode: tests first, then components"
+
+  4:
+    agent: frontend-specialist
+    skills: ["React.js Development", "Vitest Unit Testing"]
+    context: "Word Rain Mode: game loop and falling words"
+
+  5:
+    agent: frontend-specialist
+    skills: ["React.js Development", "Vitest Unit Testing"]
+    context: "Sound system with Web Audio API"
+
+  6:
+    agent: frontend-specialist
+    skills: ["React.js Development", "Vitest Unit Testing"]
+    context: "Theme system and localStorage persistence"
+
+  7:
+    agent: frontend-specialist
+    skills: ["React.js Development", "Vitest Unit Testing"]
+    context: "App shell, mode selection, navigation"
+
+  8:
+    agent: test-automator
+    skills: ["Playwright E2E", "Integration Testing"]
+    context: "E2E tests for complete user flows"
+
+  9:
+    agent: frontend-specialist
+    skills: ["React.js Development", "UI/UX Principles"]
+    context: "Performance optimization, accessibility, deployment"
+
+verification:
+  command: /agent-os:review
+  max_iterations: 3
+  exit_code_pass: 0
+  exit_code_needs_fixes: 1
+
+autonomous_execution:
+  enabled: true
+  permission_threshold: <1_per_task_group
+  auto_fix_on_review_failure: true
+  max_fix_attempts_per_task: 3

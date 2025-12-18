@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agent-os-logs": {
+      "command": "/Users/maxfahl/.claude/plugins/agent-os/mcp-server/venv/bin/python",
+      "args": [
+        "/Users/maxfahl/.claude/plugins/agent-os/mcp-server/server.py"
+      ]
+    }
+  }
+}
